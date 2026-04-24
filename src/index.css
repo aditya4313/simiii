@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Background vibe */
+.romantic-bg {
+  background:
+    radial-gradient(1100px 700px at 18% 12%, rgba(255, 79, 145, 0.22), transparent 62%),
+    radial-gradient(900px 700px at 88% 26%, rgba(140, 92, 255, 0.18), transparent 58%),
+    radial-gradient(800px 600px at 58% 82%, rgba(255, 134, 182, 0.16), transparent 60%),
+    linear-gradient(180deg, #ffe2ef, #f3e7ff 55%, #ffffff);
+}
+
+.glow-layer {
+  background:
+    radial-gradient(700px 360px at 30% 25%, rgba(255, 134, 182, 0.38), transparent 65%),
+    radial-gradient(720px 420px at 70% 70%, rgba(140, 92, 255, 0.24), transparent 60%);
+  filter: blur(14px);
+  opacity: 0.9;
+  animation: glowDrift 10s ease-in-out infinite alternate;
+}
+
+@keyframes glowDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(10px, -14px, 0) scale(1.03);
+  }
+}
+
+.sparkles {
+  opacity: 0.55;
+  background:
+    radial-gradient(2px 2px at 8% 18%, rgba(255, 255, 255, 0.85), transparent 55%),
+    radial-gradient(1.5px 1.5px at 18% 72%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(2px 2px at 32% 38%, rgba(255, 255, 255, 0.75), transparent 58%),
+    radial-gradient(1.5px 1.5px at 44% 14%, rgba(255, 255, 255, 0.86), transparent 60%),
+    radial-gradient(2px 2px at 56% 62%, rgba(255, 255, 255, 0.76), transparent 60%),
+    radial-gradient(1.5px 1.5px at 66% 28%, rgba(255, 255, 255, 0.86), transparent 60%),
+    radial-gradient(2px 2px at 78% 76%, rgba(255, 255, 255, 0.76), transparent 60%),
+    radial-gradient(1.5px 1.5px at 88% 44%, rgba(255, 255, 255, 0.86), transparent 60%);
+  filter: blur(0.2px);
+  mix-blend-mode: overlay;
+  animation: sparkleFloat 12s ease-in-out infinite;
+}
+
+@keyframes sparkleFloat {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(-10px, 12px, 0);
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.5;
+  }
+}
+
+/* Hearts */
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.9);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(var(--drift, 0px)) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  opacity: 0;
+  animation: floatUp var(--dur, 2200ms) ease-in forwards;
+  filter: drop-shadow(0 10px 18px rgba(255, 79, 145, 0.18));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-layer,
+  .sparkles {
+    animation: none !important;
+  }
+}
